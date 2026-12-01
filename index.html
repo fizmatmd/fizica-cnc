@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fizică. Astronomie – Curriculum disciplinar VI–XII · prezentare CNC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#13233F; --ink2:#3E4A5C; --muted:#6B7686; --line:#CBD3DD;
+  --blue:#2F6FB5; --blue2:#5B8FD0; --sky:#A9C6E8; --sky2:#D6E4F3;
+  --paper:#F6F5F1; --mist:#E8EDF3; --card:#FDFDFB; --gray:#C3CAD3; --gray2:#E3E7EC;
+  --amber:#E9A23B; --night:#0C1830;
+  --head:'Space Grotesk',system-ui,'Segoe UI',Arial,sans-serif;
+  --body:'Inter',system-ui,'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b1220;overflow:hidden;font-family:var(--body);color:var(--ink)}
+button{font-family:inherit;cursor:pointer}
+/* ---------- stage ---------- */
+#viewport{position:fixed;inset:0 0 56px 0;transition:right .35s ease;display:flex;align-items:center;justify-content:center}
+#stage{flex:none;width:1600px;height:900px;position:relative;transform-origin:center center;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.slide{position:absolute;inset:0;padding:78px 96px 70px;opacity:0;visibility:hidden;transition:opacity .45s ease,transform .45s ease;transform:translateX(30px);background:var(--mist)}
+.slide.paper{background:var(--paper)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-30px)}
+.kicker{font:700 15px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h2{font:700 50px/1.08 var(--head);letter-spacing:-.01em;color:var(--ink);margin-bottom:34px;max-width:1300px}
+.foot{position:absolute;left:96px;right:96px;bottom:30px;display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}
+.hint{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.hint svg{width:16px;height:16px}
+/* reveal */
+.slide .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.slide.active .rv{opacity:1;transform:none}
+.slide.active .rv.d1{transition-delay:.08s}.slide.active .rv.d2{transition-delay:.16s}.slide.active .rv.d3{transition-delay:.24s}
+.slide.active .rv.d4{transition-delay:.32s}.slide.active .rv.d5{transition-delay:.40s}.slide.active .rv.d6{transition-delay:.48s}
+.slide.active .rv.d7{transition-delay:.56s}.slide.active .rv.d8{transition-delay:.64s}
+.card{background:var(--card);border-radius:12px;box-shadow:0 1px 2px rgba(19,35,63,.06),0 6px 18px rgba(19,35,63,.06)}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;transition:.2s}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:hover{border-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.btn:hover{background:var(--ink)}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.ghost:hover{background:var(--blue);color:#fff}
+
+/* ---------- slide 1 ---------- */
+#s1{background:radial-gradient(1200px 700px at 78% 40%,#1d3a6b 0%,#13233F 45%,#0b1528 100%);color:#fff}
+#s1 .orbits{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:880px;height:880px}
+#s1 .orbits .ring{fill:none;stroke:rgba(169,198,232,.22);stroke-width:1.5}
+#s1 .orbits .spin{transform-origin:440px 440px;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#s1 .star{fill:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+#s1 .tk{font:600 16px var(--body);letter-spacing:.14em;color:#A9C6E8;text-transform:uppercase;margin-top:70px}
+#s1 h1{font:700 118px/0.98 var(--head);letter-spacing:-.02em;margin:36px 0 18px}
+#s1 h1 span{color:#A9C6E8}
+#s1 .sub{font:500 30px var(--body);color:#E3ECF7}
+#s1 .tag{display:inline-block;margin-top:34px;padding:10px 18px;border:1.5px solid rgba(169,198,232,.5);border-radius:999px;color:#D6E4F3;font-weight:600;font-size:18px}
+#s1 .who{position:absolute;left:96px;bottom:70px;color:#A9C6E8;font-size:18px}
+#s1 .who b{color:#fff;font-weight:600}
+#s1 .start{position:absolute;left:96px;bottom:120px}
+#s1 .stats{display:flex;gap:46px;margin-top:56px}
+#s1 .stats div{font:700 44px var(--head)}
+#s1 .stats small{display:block;font:500 15px var(--body);color:#A9C6E8;margin-top:2px}
+
+/* ---------- slide 2 ---------- */
+.dil{display:grid;grid-template-columns:1fr 70px 1.15fr;align-items:stretch;row-gap:12px}
+.dil .hd{font:700 14px var(--body);letter-spacing:.1em;color:var(--muted);text-transform:uppercase;padding-bottom:6px}
+.dil .row{display:contents;cursor:pointer}
+.dil .a,.dil .b{padding:16px 20px;border-radius:12px;font-size:21px;display:flex;align-items:center;transition:.25s}
+.dil .a{background:#fff;color:var(--ink2);border:1.5px solid var(--gray2)}
+.dil .b{background:#fff;font-weight:650;color:var(--ink);border:1.5px solid var(--gray2)}
+.dil .ar{display:flex;align-items:center;justify-content:center;color:var(--blue)}
+.dil .ar svg{width:38px;height:20px;transition:.3s}
+.dil .row:hover .a,.dil .row.sel .a{border-color:var(--gray);background:#F1F3F6}
+.dil .row:hover .b,.dil .row.sel .b{border-color:var(--blue);background:#EAF2FB;color:var(--ink)}
+.dil .row:hover .ar svg,.dil .row.sel .ar svg{transform:translateX(6px)}
+.dil .num{font:700 15px var(--head);color:var(--blue);margin-right:14px;min-width:22px}
+
+/* ---------- slide 3 ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:58px;position:relative}
+.kpi{padding:30px 30px 26px;border-top:6px solid var(--blue);position:relative;cursor:default;transition:.25s}
+.kpi:hover{transform:translateY(-4px)}
+.kpi .n{font:700 96px/1 var(--head);color:var(--ink)}
+.kpi .l{font-size:20px;color:var(--ink2);margin-top:14px;line-height:1.35}
+.kpi .x{font-size:15px;color:var(--muted);margin-top:14px;line-height:1.4;border-top:1px dashed var(--line);padding-top:12px}
+.kpis .arr{position:absolute;top:118px;width:34px;color:var(--blue)}
+.sub3{display:flex;gap:40px;align-items:center;margin-top:30px;padding-top:24px;border-top:1.5px solid var(--line);font-size:21px}
+.sub3 b{color:var(--blue);font:700 26px var(--head);margin-right:6px}
+.anat{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:17px;color:var(--ink2)}
+.anat .t{padding:7px 13px;background:#fff;border:1.5px solid var(--line);border-radius:8px;font-weight:600;color:var(--ink)}
+.drawer{position:absolute;left:96px;right:96px;bottom:70px;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(19,35,63,.25);padding:22px 26px;transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:5}
+.drawer.open{transform:none}
+.drawer table{width:100%;border-collapse:collapse;font-size:16px}
+.drawer th{font-weight:700;color:var(--muted);text-align:right;padding:6px 10px;border-bottom:2px solid var(--line);font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.drawer th:first-child,.drawer td:first-child{text-align:left}
+.drawer td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--gray2)}
+.drawer tr.tot td{font-weight:700;border-top:2px solid var(--ink);color:var(--blue)}
+.drawer .x{position:absolute;right:16px;top:12px;border:0;background:none;font-size:26px;color:var(--muted)}
+
+/* ---------- slide 4 chain ---------- */
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:46px;position:relative}
+.step{padding:24px 22px 22px;border-top:6px solid var(--gray);cursor:pointer;transition:.3s;position:relative;min-height:290px}
+.step .code{font:700 38px var(--head);color:var(--ink)}
+.step .tp{min-height:34px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.step .d{font-size:17.5px;color:var(--ink2);margin-top:14px;line-height:1.42}
+.step.lit{border-top-color:var(--blue);transform:translateY(-6px);box-shadow:0 14px 34px rgba(47,111,181,.22)}
+.step.lit .code{color:var(--blue)}
+.chain .lk{position:absolute;top:140px;width:46px;display:flex;justify-content:center;color:var(--gray);transition:.3s}
+.chain .lk.lit{color:var(--blue)}
+.chain .lk svg{width:30px}
+.detail{margin-top:30px;padding:22px 26px;border-left:5px solid var(--blue);background:#fff;border-radius:0 12px 12px 0;font-size:19px;line-height:1.5;min-height:110px;color:var(--ink2)}
+.detail b{color:var(--ink)}
+.ctrl4{display:flex;gap:12px;align-items:center;margin-top:22px}
+
+/* ---------- slide 5 cycle ---------- */
+.s5{display:grid;grid-template-columns:620px 1fr;gap:50px;align-items:start}
+#cyc .node rect{fill:#fff;stroke:var(--blue);stroke-width:2.5;transition:.25s}
+#cyc .node text{font-family:var(--head)}
+#cyc .node{cursor:pointer}
+#cyc .node:hover rect,#cyc .node.on rect{fill:var(--blue)}
+#cyc .node:hover text,#cyc .node.on text{fill:#fff}
+#cyc .ringp{fill:none;stroke:var(--sky);stroke-width:3}
+#cyc .dot{fill:var(--amber)}
+.csbox{padding:28px 30px;min-height:250px}
+.csbox .c{font:700 18px var(--head);color:var(--blue);letter-spacing:.05em}
+.csbox h3{font:700 34px var(--head);margin:6px 0 14px}
+.csbox p{font-size:20px;line-height:1.5;color:var(--ink2)}
+.csbox .val{margin-top:18px;display:inline-flex;gap:8px;align-items:center;background:#FFF5E6;color:#8A5A12;border-radius:999px;padding:8px 16px;font-weight:600;font-size:16px}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.lv .card{padding:20px 22px}
+.lv h4{font:700 22px var(--head);margin-bottom:6px}
+.lv p{font-size:17px;color:var(--ink2);line-height:1.45}
+
+/* ---------- slide 6 grid ---------- */
+.grid6{display:grid;grid-template-columns:300px repeat(7,1fr);gap:7px;align-items:center;font-size:17px}
+.grid6 .cyc{font-weight:700;font-size:16px;color:#fff;border-radius:8px;text-align:center;padding:8px}
+.grid6 .cl{font-weight:700;text-align:center;color:var(--ink);font-size:17px;padding:4px;border-radius:6px;cursor:pointer}
+.grid6 .dm{font-size:19px;color:var(--ink);cursor:pointer;padding:6px 8px;border-radius:6px}
+.grid6 .c{height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;transition:.2s;cursor:pointer}
+.c.u{background:var(--blue);color:#fff}
+.c.k{background:var(--sky);color:var(--ink)}
+.c.x{background:var(--sky2);color:var(--ink)}
+.c.e{background:transparent;cursor:default}
+.grid6.f .c:not(.hl){opacity:.18}
+.grid6 .c.hl{outline:3px solid var(--amber);outline-offset:1px}
+.grid6 .dm.hl,.grid6 .cl.hl{background:#FFF0D6}
+.legend6{display:flex;gap:22px;margin-top:20px;font-size:16px;color:var(--ink2);align-items:center;flex-wrap:wrap}
+.legend6 i{display:inline-block;width:22px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+.info6{margin-top:16px;background:#fff;border-radius:12px;padding:14px 20px;font-size:18px;min-height:56px;color:var(--ink2);border-left:5px solid var(--amber)}
+.info6 b{color:var(--ink)}
+
+/* ---------- slide 7 tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tile{padding:26px 26px 22px;cursor:pointer;transition:.3s;position:relative;overflow:hidden;min-height:225px}
+.tile .ic{width:58px;height:58px;border-radius:50%;background:#EAF2FB;color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:.3s}
+.tile .ic svg{width:30px;height:30px}
+.tile h3{font:700 26px var(--head);margin-bottom:8px}
+.tile p{font-size:17.5px;color:var(--ink2);line-height:1.45}
+.tile .more{max-height:0;overflow:hidden;transition:max-height .4s ease;font-size:16px;color:var(--ink2);line-height:1.5}
+.tile.open .more{max-height:200px;margin-top:10px}
+.tile.open{box-shadow:0 14px 34px rgba(47,111,181,.2)}
+.tile.open .ic,.tile:hover .ic{background:var(--blue);color:#fff}
+.tile .plus{position:absolute;right:20px;top:20px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;transition:.3s}
+.tile.open .plus{transform:rotate(45deg);border-color:var(--blue);color:var(--blue)}
+
+/* ---------- slide 8 hours ---------- */
+.s8{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.hb{display:grid;grid-template-columns:70px 1fr;row-gap:12px;align-items:center}
+.hb .cls{font:700 20px var(--head)}
+.hb .bars{display:flex;flex-direction:column;gap:5px}
+.hb .bar{height:28px;border-radius:6px;display:flex;align-items:center;transition:width .9s cubic-bezier(.2,.8,.2,1),opacity .3s;width:0;position:relative}
+.hb .bar span{position:absolute;left:calc(100% + 10px);white-space:nowrap;font-size:15px;color:var(--ink2)}
+.hb .bar.r{background:var(--blue)}
+.hb .bar.u{background:var(--gray)}
+.hb .bar.g{background:#7AA3D6}
+.hb .grp{grid-column:1/-1;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.prof{padding:26px 28px;margin-bottom:18px;border-left:6px solid var(--blue)}
+.prof.u{border-left-color:var(--gray)}
+.prof h3{font:700 27px var(--head);margin-bottom:8px}
+.prof p{font-size:19px;color:var(--ink2);line-height:1.45}
+.prof .h{font-weight:700;color:var(--blue);font-size:16px;margin-top:8px}
+.prof.u .h{color:var(--muted)}
+
+/* ---------- slide 9 consultations ---------- */
+.s9{display:grid;grid-template-columns:1fr 330px;gap:40px}
+.sb{display:grid;grid-template-columns:130px 1fr;row-gap:8px;align-items:center}
+.sb .lab{font-size:16px;text-align:right;padding-right:14px;color:var(--ink)}
+.sb .tr{display:flex;align-items:center;height:30px}
+.sb .seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;transition:width .7s cubic-bezier(.2,.8,.2,1),opacity .25s;overflow:hidden;cursor:pointer;white-space:nowrap}
+.sb .seg:first-child{border-radius:5px 0 0 5px}
+.sb .seg.acc{background:var(--blue);color:#fff}.sb .seg.par{background:var(--sky);color:var(--ink)}
+.sb .seg.rej{background:var(--gray);color:var(--ink)}.sb .seg.oth{background:var(--gray2);color:var(--ink)}
+.sb .tt{margin-left:10px;font-size:14px;color:var(--muted);min-width:26px}
+.sb .seg:hover{filter:brightness(1.08)}
+.ctrl9{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.ctrl9 .sp{flex:1}
+.donut{padding:22px 24px;text-align:left}
+.donut svg{width:170px;height:170px;display:block;margin:0 auto 8px}
+.donut .big{font:700 46px var(--head);fill:var(--ink)}
+.donut p{font-size:16px;color:var(--ink2);line-height:1.45}
+.donut h4{font:700 17px var(--body);margin:14px 0 6px}
+.donut ol{padding-left:20px;font-size:15px;color:var(--ink2);line-height:1.5}
+.ex9{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ex9 .card{padding:12px 14px;font-size:14.5px;line-height:1.4;color:var(--ink2)}
+.ex9 .card b{display:block;color:var(--blue);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;padding:9px 12px;border-radius:8px;font-size:14px;line-height:1.4;opacity:0;transition:opacity .15s;z-index:100;max-width:260px}
+.tip.on{opacity:1}
+
+/* ---------- slide 10 astro ---------- */
+.s10{display:grid;grid-template-columns:1fr 360px;gap:40px}
+#db text{font-family:var(--body)}
+#db .rowbg{fill:transparent;transition:.2s}
+#db g.r:hover .rowbg{fill:#fff}
+.astrocard{padding:24px 26px}
+.astrocard h3{font:700 24px var(--head);margin-bottom:12px}
+.astrocard li{list-style:none;padding:9px 0;border-bottom:1px solid var(--gray2);font-size:17px;color:var(--ink2);display:flex;gap:10px}
+.astrocard li:last-child{border:0}
+.astrocard li svg{flex:0 0 22px;color:var(--blue)}
+.xii{margin-top:18px;padding:18px 22px;background:var(--ink);color:#fff;border-radius:12px;font-size:17px;line-height:1.45}
+.xii b{color:var(--amber)}
+.note10{margin-top:18px;font-size:16px;color:var(--muted)}
+
+/* ---------- slide 11 avize ---------- */
+.ctrl11{display:flex;gap:8px;margin-bottom:16px}
+table.av{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:18px}
+table.av th{text-align:left;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 16px 4px}
+table.av td{background:#fff;padding:13px 16px;transition:.25s}
+table.av td:first-child{border-radius:10px 0 0 10px;font-weight:600}
+table.av td:last-child{border-radius:0 10px 10px 0}
+table.av tr.hide td{opacity:.15}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.st i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.st.ok{color:var(--blue)}.st.ok i{background:var(--blue)}
+.st.no{color:var(--muted)}.st.no i{background:var(--gray)}
+.bil{display:flex;align-items:center;gap:22px;margin-top:18px}
+.bil .bar{flex:1;display:flex;height:34px;border-radius:8px;overflow:hidden;max-width:620px}
+.bil .bar div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.bil .txt{font-size:19px;font-weight:600}
+
+/* ---------- slide 12 ---------- */
+.s12{display:grid;grid-template-columns:1fr 470px;gap:56px;align-items:start}
+.chk{list-style:none}
+.chk li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1.5px solid var(--line);font-size:20px;line-height:1.4}
+.chk svg{flex:0 0 28px;height:28px;margin-top:1px}
+.chk svg circle{fill:none;stroke:var(--blue);stroke-width:2}
+.chk svg path{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .5s ease}
+.slide.active .chk svg path{stroke-dashoffset:0}
+.slide.active .chk li:nth-child(2) path{transition-delay:.2s}.slide.active .chk li:nth-child(3) path{transition-delay:.4s}
+.slide.active .chk li:nth-child(4) path{transition-delay:.6s}.slide.active .chk li:nth-child(5) path{transition-delay:.8s}.slide.active .chk li:nth-child(6) path{transition-delay:1s}
+.prop{background:linear-gradient(150deg,#2F6FB5 0%,#1E4E86 100%);color:#fff;border-radius:16px;padding:36px 36px 30px;box-shadow:0 20px 50px rgba(47,111,181,.35)}
+.prop .k{font-weight:700;letter-spacing:.12em;font-size:14px;color:#D6E4F3}
+.prop h3{font:700 40px/1.12 var(--head);margin:14px 0 22px}
+.prop p{font-size:17px;color:#E3ECF7;line-height:1.5;border-top:1px solid rgba(255,255,255,.25);padding-top:16px}
+
+/* ---------- slide 13 ---------- */
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.q{padding:0;overflow:hidden}
+.q button{width:100%;text-align:left;background:none;border:0;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;font:700 23px var(--head);color:var(--ink)}
+.q button span.pm{flex:0 0 32px;height:32px;border-radius:50%;background:#EAF2FB;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:22px;transition:.3s}
+.q.open button span.pm{transform:rotate(45deg);background:var(--blue);color:#fff}
+.q .a{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 26px;font-size:18.5px;line-height:1.5;color:var(--ink2)}
+.q.open .a{max-height:220px;padding-bottom:24px}
+.q .a small{display:block;margin-top:10px;color:var(--muted);font-size:14px}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;right:0;bottom:0;height:56px;background:#0b1220;display:flex;align-items:center;gap:10px;padding:0 18px;color:#cfd8e6;font-size:14px;z-index:20}
+#bar .nb{background:#1a2740;border:0;color:#fff;width:40px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+#bar .nb:hover{background:var(--blue)}
+#bar .nb svg{width:18px;height:18px}
+#bar .cnt{min-width:64px;text-align:center;font-weight:600}
+#bar .ttl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#9fb0c8}
+#bar .tb{background:#1a2740;border:0;color:#cfd8e6;height:36px;border-radius:8px;padding:0 12px;display:flex;gap:7px;align-items:center;font-size:13.5px}
+#bar .tb:hover,#bar .tb.on{background:var(--blue);color:#fff}
+#bar .tb kbd{font:600 11px var(--body);background:rgba(255,255,255,.12);padding:2px 6px;border-radius:4px}
+#prog{position:fixed;left:0;bottom:56px;height:4px;background:var(--amber);transition:width .4s ease;z-index:21}
+#notes{position:fixed;right:0;top:0;bottom:56px;width:400px;background:#101b30;color:#dbe4f0;padding:24px 24px 20px;transform:translateX(100%);transition:transform .35s ease;z-index:30;display:flex;flex-direction:column;gap:14px;box-shadow:-10px 0 40px rgba(0,0,0,.4)}
+#notes.open{transform:none}
+#notes h4{font:700 13px var(--body);letter-spacing:.12em;color:#7f93b0;text-transform:uppercase}
+#notes .tm{display:flex;gap:10px;align-items:baseline}
+#notes .tm b{font:700 34px var(--head);color:#fff}
+#notes .tm span{color:#9fb0c8}
+#notes .tm.over b{color:var(--amber)}
+#notes .txt{font-size:16.5px;line-height:1.6;overflow:auto;flex:1}
+#notes .tot{font-size:13px;color:#7f93b0}
+#ov{position:fixed;inset:0 0 56px 0;background:rgba(8,14,26,.94);z-index:40;display:none;padding:40px;overflow:auto}
+#ov.open{display:block}
+#ov .g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1500px;margin:0 auto}
+#ov .it{background:#16233b;border:2px solid transparent;border-radius:12px;padding:16px 18px;color:#dbe4f0;text-align:left;min-height:120px;transition:.2s}
+#ov .it:hover{border-color:var(--blue)}
+#ov .it.cur{border-color:var(--amber)}
+#ov .it small{color:var(--amber);font-weight:700;letter-spacing:.08em;font-size:12px}
+#ov .it div{font:600 18px var(--head);margin-top:8px;color:#fff;line-height:1.25}
+#help{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:14px;padding:26px 30px;z-index:50;box-shadow:0 30px 80px rgba(0,0,0,.5);display:none;min-width:420px}
+#help.open{display:block}
+#help h3{font:700 22px var(--head);margin-bottom:12px}
+#help td{padding:6px 10px;font-size:15px}
+#help kbd{background:var(--mist);border:1px solid var(--line);border-radius:5px;padding:2px 8px;font:600 13px var(--body)}
+@media print{#bar,#prog,#notes,#ov,#help{display:none}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 -->
+<section class="slide" id="s1" data-title="Fizică. Astronomie · Curriculum disciplinar VI–XII" data-sec="15"
+ data-notes="Stimați membri ai Consiliului, prezint proiectul de curriculum disciplinar Fizică. Astronomie pentru clasele VI–XII. Mă voi opri la trei aspecte: elementele de noutate, modificările operate în urma consultărilor și avizelor și aspectele relevante pentru aprobare.">
+  <svg class="orbits" viewBox="0 0 880 880" aria-hidden="true">
+    <circle cx="440" cy="440" r="70" fill="#E9A23B" opacity=".95"/>
+    <circle cx="440" cy="440" r="110" fill="#E9A23B" opacity=".12"/>
+    <circle class="ring" cx="440" cy="440" r="170"/><circle class="ring" cx="440" cy="440" r="250"/>
+    <circle class="ring" cx="440" cy="440" r="335"/><circle class="ring" cx="440" cy="440" r="420"/>
+    <g class="spin" style="animation-duration:14s"><circle cx="610" cy="440" r="10" fill="#A9C6E8"/></g>
+    <g class="spin" style="animation-duration:26s"><circle cx="440" cy="190" r="15" fill="#5B8FD0"/></g>
+    <g class="spin" style="animation-duration:40s"><circle cx="105" cy="440" r="20" fill="#D6E4F3"/><circle cx="72" cy="440" r="5" fill="#fff"/></g>
+    <g class="spin" style="animation-duration:70s"><circle cx="440" cy="860" r="12" fill="#E9A23B" opacity=".8"/></g>
+    <circle class="star" cx="120" cy="120" r="2"/><circle class="star" cx="780" cy="90" r="2.5" style="animation-delay:1s"/>
+    <circle class="star" cx="820" cy="700" r="2" style="animation-delay:2s"/><circle class="star" cx="200" cy="780" r="1.8" style="animation-delay:.5s"/>
+  </svg>
+  <div class="tk rv">Consiliul Național pentru Curriculum · 30 noiembrie – 3 decembrie 2026</div>
+  <h1 class="rv d1">Fizică.<br><span>Astronomie</span></h1>
+  <div class="sub rv d2">Curriculum disciplinar, clasele VI–XII</div>
+  <div class="tag rv d3">Proiect prezentat spre aprobare</div>
+  <div class="stats rv d4">
+    <div>5<small>competențe specifice</small></div><div>224<small>unități de competență</small></div>
+    <div>703<small>rezultate ale învățării</small></div><div>41<small>unități de învățare</small></div>
+  </div>
+  <div class="who rv d5"><b>Victor Ciuvaga</b>, coordonatorul grupului de lucru</div>
+</section>
+
+<!-- 2 -->
+<section class="slide paper" id="s2" data-title="De la dilemele identificate la soluții curriculare" data-sec="55"
+ data-notes="Proiectul pornește de la dilemele identificate în Concepția disciplinei și în Raportul de evaluare a curriculumului din 2025. Fiecărei dileme îi corespunde o soluție concretă: am redus densitatea conținuturilor pentru a lăsa timp experimentului, am prevăzut conexiuni explicite cu matematica, am construit o progresie spiralată pe cele două cicluri, am diversificat evaluarea și am legat fizica modernă de tehnologii pe care elevii le cunosc. Ultima dilemă, formarea insuficientă a cadrelor didactice, primește un răspuns dublu: repere metodologice clare în curriculum și formarea continuă, pe care o propunem drept condiție de implementare.">
+  <div class="kicker">Contextul</div>
+  <h2>De la dilemele identificate la soluții curriculare</h2>
+  <div class="dil" id="dil">
+    <div class="hd">Dilema (Concepția disciplinei)</div><div></div><div class="hd">Răspunsul curriculumului</div>
+  </div>
+  <div class="foot"><span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11V5a2 2 0 1 1 4 0v6m0-1a2 2 0 1 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l1 2"/></svg>Treceți cu mouse-ul peste un rând pentru a evidenția perechea dilemă–soluție</span><span>Sursa: Concepția disciplinei, cap. 1</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3" data-title="De la competențe la rezultate verificabile" data-sec="40"
+ data-notes="Documentul respectă arhitectura cerută de Metodologia de dezvoltare a curriculumului disciplinar: cinci competențe specifice, comune pentru gimnaziu și liceu, sunt operaționalizate în 224 de unități de competență și 703 rezultate ale învățării, care se regăsesc în finalitățile fiecărei clase și ale fiecărui profil. Corespondența dintre competență, unitate de competență, rezultat și produs evaluabil este verificabilă.">
+  <div class="kicker">Structura documentului</div>
+  <h2>De la competențe la rezultate verificabile</h2>
+  <div class="kpis">
+    <div class="kpi card rv d1"><div class="n" data-count="5">0</div><div class="l">competențe specifice, comune claselor VI–XII</div><div class="x">Analizare · Investigare · Modelare · Aplicare · Comunicare</div></div>
+    <div class="kpi card rv d2"><div class="n" data-count="224">0</div><div class="l">unități de competență, derivate din CS</div><div class="x">între 13 (clasa a VI-a) și 35 (clasa a XII-a, real)</div></div>
+    <div class="kpi card rv d3"><div class="n" data-count="703">0</div><div class="l">rezultate ale învățării, organizate progresiv</div><div class="x">pe niveluri de complexitate, verificabile prin produse</div></div>
+    <div class="kpi card rv d4"><div class="n" data-count="10">0</div><div class="l">seturi de finalități, pe clase și profiluri</div><div class="x">VI–IX, plus X–XII pentru real și U/G/A/S</div></div>
+  </div>
+  <div class="sub3 rv d5"><span><b data-count="41">0</b>unități de învățare</span><span><b data-count="42">0</b>lucrări de laborator</span><span><b data-count="40">0</b>teme de proiecte interdisciplinare</span>
+    <span style="flex:1"></span><button class="btn ghost" id="openTbl">Detalii pe clase</button></div>
+  <div class="anat rv d6"><span>Fiecare unitate de învățare conține:</span>
+    <span class="t">valori proiectate</span><span class="t">unități de competență</span><span class="t">unități de conținut</span><span class="t">rezultate ale învățării</span><span class="t">contexte de învățare</span><span class="t">terminologie specifică</span><span>+ Glosar operațional</span></div>
+  <div class="drawer" id="tblDrawer"><button class="x" aria-label="Închide">×</button>
+    <table><thead><tr><th>Clasa / profilul</th><th>Ore/an</th><th>Unități de învățare</th><th>Unități de competență</th><th>Rezultate ale învățării</th><th>Lucrări de laborator</th><th>Teme de proiecte</th></tr></thead><tbody id="tblBody"></tbody></table>
+  </div>
+  <div class="foot"><span>Fizică. Astronomie · Curriculum disciplinar VI–XII</span><span>Cifre numărate în curriculum</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" data-title="Corespondența verificabilă: un exemplu" data-sec="40"
+ data-notes="Un exemplu concret arată cum funcționează corespondența. În clasa a VI-a, competența specifică de comunicare se operaționalizează prin unitatea de competență 1.6, comunicarea concluziilor investigației. Ea se verifică prin rezultatul 1.6.1: elevul scrie rezultatul măsurării în forma standard, cu eroarea și unitatea de măsură. Contextul este lucrarea de laborator nr. 2, determinarea densității, iar produsul evaluabil este raportul de laborator, prevăzut de rezultatul 1.6.2. Acest lanț există în fiecare unitate de învățare.">
+  <div class="kicker">Structura documentului · exemplu</div>
+  <h2>Corespondența verificabilă: un exemplu</h2>
+  <div class="chain" id="chain"></div>
+  <div class="detail" id="chainDetail"><b>Clasa a VI-a, unitatea de învățare nr. 1 „Mărimi fizice. Măsurări”.</b> Apăsați „Parcurge lanțul” sau un pas al lanțului pentru textul integral din curriculum.</div>
+  <div class="ctrl4"><button class="btn" id="playChain"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Parcurge lanțul</button>
+  <span class="hint">Lanțul răspunde avizului UPS „Ion Creangă”: corespondența CS – UC – RÎ – produs evaluabil este verificabilă în fiecare unitate de învățare.</span></div>
+  <div class="foot"><span>Fizică. Astronomie · Curriculum disciplinar VI–XII</span><span>Sursa: curriculum, clasa a VI-a, UÎ 1</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide paper" id="s5" data-title="Cinci competențe, de la clasa a VI-a la a XII-a" data-sec="45"
+ data-notes="Prima noutate: aceleași cinci competențe specifice, de la clasa a VI-a la a XII-a. Ele reproduc ciclul cunoașterii științifice: analizăm fenomenul, îl investigăm, îl modelăm, aplicăm ce am înțeles și comunicăm rezultatele. Progresia este dată de nivel: în gimnaziu predomină descrierea și explicarea, în liceu investigarea, modelarea și problemele complexe.">
+  <div class="kicker">Noutate 1 · Competențele specifice</div>
+  <h2>Cinci competențe, de la clasa a VI-a la a XII-a</h2>
+  <div class="s5">
+    <svg id="cyc" viewBox="0 0 620 560" class="rv d1"></svg>
+    <div>
+      <div class="csbox card rv d2" id="csbox"></div>
+      <div class="lv rv d3">
+        <div class="card"><h4>Gimnaziu</h4><p>Descrierea și explicarea fenomenelor; măsurări și experimente ghidate.</p></div>
+        <div class="card"><h4>Liceu</h4><p>Investigare, modelare, probleme complexe și aplicare în contexte noi, cu profunzime diferită pe profiluri.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="hint">Apăsați o competență din ciclu pentru formularea integrală</span><span>Sursa: curriculum, cap. II</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6" data-title="O progresie spiralată, pe două cicluri" data-sec="55"
+ data-notes="A doua noutate este progresia explicită. Fiecare domeniu al fizicii este parcurs de două ori: întâi în gimnaziu, descriptiv și experimental, apoi în liceu, cantitativ și prin modelare. Astfel evităm reluările la același nivel și introducerea prematură a conceptelor abstracte. Astronomia nu mai apare doar în clasa a XII-a: elemente de astronomie sunt integrate ca context în fiecare clasă, de la fazele Lunii în clasa a VI-a până la datele orbitale în liceu, iar în clasa a XII-a are o unitate proprie. În clasele a IX-a și a XII-a, undele electromagnetice și optica ondulatorie sunt conținuturi ale unor unități mai largi, de aceea sunt marcate distinct.">
+  <div class="kicker">Noutate 2 · Progresia</div>
+  <h2>O progresie spiralată, pe două cicluri</h2>
+  <div class="grid6" id="grid6"></div>
+  <div class="legend6"><span><i style="background:var(--blue)"></i>unitate de învățare distinctă</span><span><i style="background:var(--sky)"></i>conținut – parte a altei unități</span><span><i style="background:var(--sky2)"></i>context – astronomie integrată în lecțiile existente</span>
+    <span style="flex:1"></span><span class="hint">Apăsați un domeniu, o clasă sau o celulă</span></div>
+  <div class="info6" id="info6">Fiecare domeniu revine la un nivel superior: <b>descriptiv în gimnaziu</b>, <b>cantitativ și de modelare în liceu</b>.</div>
+  <div class="foot"><span>Fizică. Astronomie · Curriculum disciplinar VI–XII</span><span>Sursa: curriculum, cap. III</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide paper" id="s7" data-title="Învățare prin investigație, în contexte reale" data-sec="45"
+ data-notes="A treia noutate privește felul în care se învață. Fiecare clasă are lucrări de laborator, iar profilul real are ore dedicate investigațiilor experimentale. Proiectele interdisciplinare pornesc de la teme din Republica Moldova, de exemplu seismele din Vrancea sau eficiența energetică a locuințelor. Fizica este legată de energie și tehnologii actuale, iar instrumentele digitale și inteligența artificială sunt folosite critic. Cele cinci noi educații sunt integrate ca contexte de aplicare, nu ca obiective suplimentare.">
+  <div class="kicker">Noutate 3 · Învățarea</div>
+  <h2>Învățare prin investigație, în contexte reale</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="foot"><span class="hint">Apăsați un card pentru detalii</span><span>Sursa: curriculum, cap. III–IV</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8" data-title="Nucleu comun, accente diferite pe profiluri" data-sec="45"
+ data-notes="La liceu, competențele sunt aceleași pentru toate profilurile, dar accentele diferă. Profilul real, cu 3–4 ore pe săptămână, pune accent pe modelare matematică, investigație aprofundată și probleme complexe. Profilurile umanist, general, arte și sport, cu 2 ore pe săptămână, pun accent pe alfabetizarea științifică și pe înțelegerea impactului științei și tehnologiei asupra societății. La gimnaziu, disciplina are 34 de ore în clasa a VI-a, câte 68 de ore în clasele a VII-a și a VIII-a și 66 de ore în clasa a IX-a, conform Planului-cadru.">
+  <div class="kicker">Noutate 4 · Diferențierea la liceu</div>
+  <h2>Nucleu comun, accente diferite pe profiluri</h2>
+  <div class="s8">
+    <div><div class="ctrl9" style="margin-bottom:10px"><button class="chip on" data-h="all">Toate clasele</button><button class="chip" data-h="g">Gimnaziu</button><button class="chip" data-h="l">Liceu</button></div>
+      <div class="hb" id="hb"></div></div>
+    <div>
+      <div class="prof card rv d2"><h3>Profil real</h3><p>Modelare matematică, investigații aprofundate, probleme complexe.</p><div class="h">3–4 ore/săpt. · 10 ore/an de investigații experimentale</div></div>
+      <div class="prof u card rv d3"><h3>Profilurile U/G/A/S</h3><p>Alfabetizare științifică, interpretare critică, impactul social și etic al tehnologiilor.</p><div class="h">2 ore/săpt.</div></div>
+      <p class="rv d4" style="font-size:16px;color:var(--muted);line-height:1.5">Diferențierea se face prin profunzime, ponderea aplicațiilor și gradul de formalizare, conform Planului-cadru (ordinul MEC nr. 266/2025).</p>
+    </div>
+  </div>
+  <div class="foot"><span>Fizică. Astronomie · Curriculum disciplinar VI–XII</span><span>Sursa: curriculum, Tabelul 1</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide paper" id="s9" data-title="178 de propuneri analizate, 57% valorificate" data-sec="65"
+ data-notes="Proiectul a fost supus consultărilor publice în două etape, în august 2026. Raioanele și municipiile au formulat 178 de poziții consolidate. 102 au fost acceptate integral sau parțial, adică 57%. Pentru fiecare dintre cele 66 de propuneri respinse, decizia este argumentată în tabelul de sinteză; argumentele principale sunt decongestionarea curriculumului, adecvarea la vârsta și pregătirea matematică a elevilor și faptul că aspectul era deja valorificat. Cele mai multe propuneri au vizat clasa a VIII-a. Câteva exemple: în clasa a VI-a, o activitate prea amplă a fost mutată în clasa a VIII-a, iar transformările de unități au fost limitate la operații accesibile; la profilul real, repartizarea orelor a fost ajustată.">
+  <div class="kicker">Modificări operate · Consultări publice, august 2026</div>
+  <h2 style="margin-bottom:22px">178 de propuneri analizate, 57 % valorificate</h2>
+  <div class="s9">
+    <div>
+      <div class="ctrl9" id="leg9"></div>
+      <div class="sb" id="sb"></div>
+      <div class="ex9">
+        <div class="card"><b>VI</b>Activitatea „Variația temperaturii unui lichid la încălzire și răcire” – transferată în clasa a VIII-a.</div>
+        <div class="card"><b>VI</b>Multiplii și submultiplii precizați în RÎ 1.1.3: înmulțire sau împărțire cu 10, 100, 1 000, 10 000, 1 000 000.</div>
+        <div class="card"><b>X real</b>Ore pe unități ajustate la 22–20–20–9–12, plus 10 ore de investigații experimentale.</div>
+      </div>
+    </div>
+    <div class="donut card">
+      <svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="68" fill="none" stroke="#E3E7EC" stroke-width="20"/>
+        <circle id="dA" cx="85" cy="85" r="68" fill="none" stroke="#2F6FB5" stroke-width="20" stroke-dasharray="0 428" transform="rotate(-90 85 85)" style="transition:stroke-dasharray 1.1s ease"/>
+        <circle id="dP" cx="85" cy="85" r="68" fill="none" stroke="#A9C6E8" stroke-width="20" stroke-dasharray="0 428" transform="rotate(-90 85 85)" style="transition:stroke-dasharray 1.1s ease .2s"/>
+        <text x="85" y="98" text-anchor="middle" class="big">57 %</text></svg>
+      <p>propuneri acceptate <b>integral (65)</b> sau <b>parțial (37)</b></p>
+      <h4>Cele 66 de respingeri, motivate de:</h4>
+      <ol><li>decongestionarea curriculumului;</li><li>adecvarea la vârstă și la pregătirea matematică;</li><li>aspecte deja valorificate în RÎ.</li></ol>
+    </div>
+  </div>
+  <div class="foot"><span>Sursa: Tabelul de sinteză a modificărilor operate</span><span class="hint">Treceți peste bare pentru detalii · filtrați după categorie</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10" data-title="Astronomia: integrată, fără ore și UC suplimentare" data-sec="45"
+ data-notes="O propunere importantă din consultări a fost extinderea astronomiei în toate clasele. Am analizat-o pe fiecare clasă și am adoptat o soluție unitară: elementele de astronomie se integrează în conținuturile și rezultatele existente, fără unități de competență noi, fără ore dedicate și fără evaluare separată. Volumul propus, între 1,75 și 5,25 ore pe an, a fost redus la între 30 de minute și 2,2 ore, în lecțiile existente. În schimb, în clasa a XII-a am introdus finalități distincte de astronomie, la recomandarea avizului UPS „Ion Creangă”.">
+  <div class="kicker">Modificări operate · Astronomia</div>
+  <h2>Astronomia: integrată, fără ore și UC suplimentare</h2>
+  <div class="s10">
+    <div>
+      <div class="ctrl9"><button class="chip on" data-a="both">Propus și adoptat</button><button class="chip" data-a="p">Doar propus</button><button class="chip" data-a="a">Doar adoptat</button></div>
+      <svg id="db" viewBox="0 0 900 360"></svg>
+      <div class="note10">VI: propunere necuantificată; VII (propus 2–3 ore) și X real (propus 4,3–5,25 ore): completări minimale, fără volum de timp dedicat.</div>
+    </div>
+    <div>
+      <div class="astrocard card rv d2"><h3>Soluția unitară</h3><ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>integrare în conținuturile și RÎ existente</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>fără unități de competență distincte</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>fără ore dedicate</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>fără evaluare separată</li></ul></div>
+      <div class="xii rv d3"><b>Clasa a XII-a:</b> unitate proprie „Elemente de astronomie” și finalități distincte – <b>4</b> la profilul real și <b>3</b> la U/G/A/S.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Sursa: Tabelul de sinteză, cap. II</span><span>gri – volum propus inițial · albastru – volum adoptat</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide paper" id="s11" data-title="Ce am schimbat în urma avizelor" data-sec="50"
+ data-notes="Avizele celor trei instituții au fost valorificate mai ales la nivelul structurii documentului: rezultatele învățării sunt organizate progresiv, corespondența dintre competență, rezultat și produs evaluabil este verificabilă, componenta de astronomie are finalități distincte în clasa a XII-a, iar aparatul matematic din gimnaziu a fost redus. Scenariile de investigații și criteriile de evaluare vor fi prezentate, cu exemple, în partea variabilă. Nu am acceptat condiționarea curriculumului de dotarea actuală a școlilor: calitatea documentului curricular nu se condiționează de infrastructură, iar școlile trebuie să corespundă standardelor minime de dotare. În total, avizele au formulat 13 aspecte: 9 au fost acceptate, unul parțial și 3 nu au fost acceptate.">
+  <div class="kicker">Modificări operate · Avizele instituțiilor</div>
+  <h2 style="margin-bottom:20px">Ce am schimbat în urma avizelor</h2>
+  <div class="ctrl11" id="f11"><button class="chip on" data-f="all">Toate</button><button class="chip" data-f="UPS">UPS „Ion Creangă”</button><button class="chip" data-f="USM">USM</button><button class="chip" data-f="COL">Colegiul „I. Hașdeu”</button><button class="chip" data-f="no">Neacceptate</button></div>
+  <table class="av"><thead><tr><th>Aviz</th><th>Propunere</th><th>Decizie și modificare</th></tr></thead><tbody id="av"></tbody></table>
+  <div class="bil"><span class="txt">Bilanț: 13 aspecte</span>
+    <div class="bar"><div style="width:69.2%;background:var(--blue);color:#fff">9 acceptate</div><div style="width:7.7%;background:var(--sky)">1</div><div style="width:23.1%;background:var(--gray)">3 neacceptate</div></div>
+    <span class="hint">1 = acceptat parțial</span></div>
+  <div class="foot"><span>Avize: Universitatea de Stat din Moldova, UPS „Ion Creangă”, Colegiul „Iulia Hașdeu” din Cahul</span><span>Sursa: Tabelul de sinteză, cap. III</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12" data-title="Un proiect conform, consultat și avizat" data-sec="50"
+ data-notes="În concluzie: proiectul respectă cadrul normativ, Codul educației, CRCN 2025 și Metodologia, iar numărul de ore corespunde Planului-cadru. A fost consultat public, iar fiecare propunere are o decizie argumentată. A fost avizat de trei instituții, iar propunerile acceptate sunt integrate. Partea variabilă va completa documentul cu scenarii de investigații și criterii de evaluare. Repartizarea orelor pe unități este obligatorie pentru autorii de manuale și orientativă pentru cadrele didactice; detalierea investigațiilor, a lucrărilor de laborator, a proiectelor și a evaluărilor sumative se va face în Sugestiile metodologice. Vă propun aprobarea curriculumului disciplinar Fizică. Astronomie pentru clasele VI–XII. Vă mulțumesc.">
+  <div class="kicker">Aspecte relevante pentru aprobare</div>
+  <h2>Un proiect conform, consultat și avizat</h2>
+  <div class="s12">
+    <ul class="chk" id="chk"></ul>
+    <div class="prop rv d3"><div class="k">PROPUNERE</div><h3>Aprobarea curriculumului disciplinar Fizică. Astronomie, clasele VI–XII</h3>
+      <p>Condiții de implementare: formarea cadrelor didactice și dotarea minimă a laboratoarelor școlare.</p></div>
+  </div>
+  <div class="foot"><span>Fizică. Astronomie · Curriculum disciplinar VI–XII</span><span>Vă mulțumim!</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide paper" id="s13" data-title="Rezervă: întrebări posibile și răspunsuri" data-sec="0"
+ data-notes="Diapozitiv de rezervă – se afișează doar la întrebări. Răspunsurile se sprijină pe Tabelul de sinteză, pe Concepția disciplinei și pe curriculum.">
+  <div class="kicker">Rezervă · Întrebări posibile</div>
+  <h2>Întrebări posibile și răspunsuri</h2>
+  <div class="qa" id="qa"></div>
+  <div style="margin-top:20px"><button class="btn ghost" id="allQA">Arată toate răspunsurile</button></div>
+  <div class="foot"><span class="hint">Apăsați o întrebare pentru răspuns</span><span>Diapozitiv de rezervă</span></div>
+</section>
+
+</div></div>
+
+<div id="prog"></div>
+<div id="bar">
+  <button class="nb" id="prev" aria-label="Diapozitivul anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <span class="cnt" id="cnt">1 / 13</span>
+  <button class="nb" id="next" aria-label="Diapozitivul următor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+  <span class="ttl" id="ttl"></span>
+  <button class="tb" id="bOv">Cuprins <kbd>O</kbd></button>
+  <button class="tb" id="bNotes">Note și cronometru <kbd>N</kbd></button>
+  <button class="tb" id="bFs">Ecran complet <kbd>F</kbd></button>
+  <button class="tb" id="bHelp">?</button>
+</div>
+<aside id="notes"><h4>Notele vorbitorului</h4>
+  <div class="tm" id="tm"><b id="el">0:00</b><span id="tg"></span></div>
+  <div class="txt" id="ntxt"></div>
+  <div class="tot" id="ntot"></div>
+  <button class="btn ghost" id="rst" style="align-self:flex-start">Repornește cronometrul</button>
+</aside>
+<div id="ov"><div class="g" id="ovg"></div></div>
+<div id="help"><h3>Comenzi</h3><table>
+  <tr><td><kbd>→</kbd> <kbd>Spațiu</kbd> <kbd>PgDn</kbd></td><td>diapozitivul următor</td></tr>
+  <tr><td><kbd>←</kbd> <kbd>PgUp</kbd></td><td>diapozitivul anterior</td></tr>
+  <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>primul / ultimul</td></tr>
+  <tr><td><kbd>O</kbd></td><td>cuprinsul tuturor diapozitivelor</td></tr>
+  <tr><td><kbd>N</kbd></td><td>notele vorbitorului și cronometrul</td></tr>
+  <tr><td><kbd>F</kbd></td><td>ecran complet</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>închide panourile</td></tr></table>
+  <p style="margin-top:12px;font-size:14px;color:var(--muted)">Pe ecran tactil: glisați stânga / dreapta.</p></div>
+<div class="tip" id="tip"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const slides=$$('.slide'), N=slides.length;
+let cur=0;
+const arrowSVG='<svg viewBox="0 0 38 20" fill="currentColor"><path d="M0 8h28V2l10 8-10 8v-6H0z"/></svg>';
+const chevron='<svg viewBox="0 0 30 20" fill="currentColor"><path d="M0 8h20V2l10 8-10 8v-6H0z"/></svg>';
+
+/* ---------- scaling ---------- */
+function fit(){const vp=$('#viewport');const s=Math.min((vp.clientWidth)/1600,vp.clientHeight/900)*0.97;$('#stage').style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+
+/* ---------- slide 2 ---------- */
+const DIL=[['Conținuturi dense, sarcină cognitivă ridicată','Decongestionare: timp pentru experiment și reflecție'],
+['Corelare slabă cu matematica','Precondiții și conexiuni explicite cu matematica'],
+['Reluări fragmentare, concepte introduse prematur','Progresie spiralată, explicită, pe două cicluri'],
+['Evaluare centrată pe teste scrise','Evaluare autentică: investigații, proiecte, portofolii'],
+['Fizica modernă și tehnologiile, slab reflectate','GPS, semiconductori, energie regenerabilă'],
+['Formarea insuficientă a cadrelor didactice','Repere metodologice clare; formare continuă']];
+$('#dil').insertAdjacentHTML('beforeend',DIL.map((d,i)=>`<div class="row"><div class="a rv d${i+1}"><span class="num">${i+1}</span>${d[0]}</div><div class="ar rv d${i+1}">${arrowSVG}</div><div class="b rv d${i+1}">${d[1]}</div></div>`).join(''));
+$$('#dil .row').forEach(r=>r.addEventListener('click',()=>{$$('#dil .row').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');}));
+
+/* ---------- slide 3 ---------- */
+const TB=[['VI',34,2,13,40,3,4],['VII',68,4,21,60,4,4],['VIII',68,3,16,61,4,4],['IX',66,3,19,73,3,4],['X real',102,5,25,84,5,4],['XI real',102,5,25,91,6,4],['XII real',132,6,35,105,6,4],['X U/G/A/S',68,5,19,48,5,4],['XI U/G/A/S',68,4,28,73,4,4],['XII U/G/A/S',66,4,23,68,2,4]];
+$('#tblBody').innerHTML=TB.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'<tr class="tot"><td>Total</td><td>–</td><td>41</td><td>224</td><td>703</td><td>42</td><td>40</td></tr>';
+$('#openTbl').onclick=()=>$('#tblDrawer').classList.toggle('open');
+$('#tblDrawer .x').onclick=()=>$('#tblDrawer').classList.remove('open');
+(function(){const k=$('#s3 .kpis');[0,1,2].forEach(i=>{const a=document.createElement('div');a.className='arr';a.style.left=`calc(${(i+1)*25}% - ${58*(3-i)/4+ (i+1)*58/4 - 29 + 17}px)`;a.innerHTML=chevron;k.appendChild(a);});
+ // position arrows precisely in gaps
+ const pos=()=>{const cards=$$('#s3 .kpi');const arrs=$$('#s3 .kpis .arr');arrs.forEach((a,i)=>{const L=cards[i].offsetLeft+cards[i].offsetWidth;a.style.left=(L+12)+'px';});};pos();})();
+function countUp(root){root.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count;const t0=performance.now();const d=1100;
+ (function f(now){const p=Math.min(1,(now-t0)/d);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);})(t0);});}
+
+/* ---------- slide 4 ---------- */
+const CH=[['Competența specifică','CS5','Comunicare: rezultatele investigațiilor și produsele STEM/STEAM','<b>CS5.</b> Comunicarea rezultatelor investigațiilor științifice și a produselor STEM/STEAM, manifestând creativitate și integritate științifică.'],
+['Unitatea de competență','UC 1.6','Comunicarea concluziilor investigației, cu scrierea standard a rezultatelor, prin rapoarte de laborator','<b>UC 1.6.</b> Comunicarea concluziilor investigației experimentale, utilizând scrierea standard a rezultatelor și un limbaj terminologic adecvat, prin rapoarte de laborator și prezentări în format digital.'],
+['Rezultatul învățării','RÎ 1.6.1','Exprimă rezultatul măsurării directe: X* = Xm ± ΔX, cu unitatea de măsură','<b>RÎ 1.6.1.</b> exprimă rezultatul măsurării directe în scriere standard (X* = Xm ± ΔX), însoțit obligatoriu de unitatea de măsură corespunzătoare.'],
+['Contextul','LL nr. 2','Lucrarea de laborator „Determinarea experimentală a densității unei substanțe”','<b>Lucrarea de laborator nr. 2</b> „Determinarea experimentală a densității unei substanțe” – unitatea de învățare nr. 1 „Mărimi fizice. Măsurări”.'],
+['Produsul evaluabil','RÎ 1.6.2','Raportul de laborator structurat','<b>RÎ 1.6.2.</b> redactează un raport de laborator structurat (scop, ustensile, tabel de date, calcule, calculul erorilor, concluzii) – produsul prin care se verifică întregul lanț.']];
+const chain=$('#chain');
+chain.innerHTML=CH.map((c,i)=>`<div class="step card rv d${i+1}" data-i="${i}"><div class="tp">${c[0]}</div><div class="code">${c[1]}</div><div class="d">${c[2]}</div></div>`).join('');
+const lks=[];
+function placeLinks(){lks.forEach(l=>l.remove());lks.length=0;const st=$$('#chain .step');for(let i=0;i<4;i++){const l=document.createElement('div');l.className='lk';l.innerHTML=chevron;l.style.left=(st[i].offsetLeft+st[i].offsetWidth)+'px';chain.appendChild(l);lks.push(l);}}
+placeLinks();
+function lightChain(n){$$('#chain .step').forEach((s,i)=>s.classList.toggle('lit',i<=n));lks.forEach((l,i)=>l.classList.toggle('lit',i<n));if(n>=0)$('#chainDetail').innerHTML=CH[n][3];}
+$$('#chain .step').forEach(s=>s.addEventListener('click',()=>lightChain(+s.dataset.i)));
+let chainT=[];
+$('#playChain').onclick=()=>{chainT.forEach(clearTimeout);chainT=[];lightChain(-1);CH.forEach((_,i)=>chainT.push(setTimeout(()=>lightChain(i),400+i*1400)));};
+
+/* ---------- slide 5 ---------- */
+const CS=[['CS1','Analizare','Analizarea fenomenelor și proceselor fizice din natură și tehnologie, cu rigoare și respect pentru adevărul științific.','rigoare'],
+['CS2','Investigare','Investigarea experimentală a fenomenelor și proceselor fizice, cu perseverență și precizie metodologică.','perseverență'],
+['CS3','Modelare','Modelarea fenomenelor și sistemelor fizice, manifestând obiectivitate și gândire critică.','obiectivitate'],
+['CS4','Aplicare','Aplicarea conceptelor, legilor și principiilor fizicii în rezolvarea situațiilor autentice și în luarea deciziilor informate, cu responsabilitate și discernământ.','responsabilitate'],
+['CS5','Comunicare','Comunicarea rezultatelor investigațiilor științifice și a produselor STEM/STEAM, manifestând creativitate și integritate științifică.','integritate științifică']];
+(function(){const cx=310,cy=285,R=200;let h=`<circle class="ringp" cx="${cx}" cy="${cy}" r="${R}"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="20" fill="#6B7686" font-family="Inter">Ciclul cunoașterii</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="20" fill="#6B7686" font-family="Inter">științifice</text><circle class="dot" r="9" cx="${cx}" cy="${cy-R}"><animateMotion dur="10s" repeatCount="indefinite" path="M0,0 a${R},${R} 0 1,1 0.01,0"/></circle>`;
+ CS.forEach((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;const x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);h+=`<g class="node" data-i="${i}" transform="translate(${x-82},${y-38})"><rect width="164" height="76" rx="12"/><text x="82" y="31" text-anchor="middle" font-size="17" font-weight="700" fill="#2F6FB5">${c[0]}</text><text x="82" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="#13233F">${c[1]}</text></g>`;});
+ $('#cyc').innerHTML=h;
+ // fix animateMotion start offset (path relative)
+ const dot=$('#cyc .dot');dot.setAttribute('cx',cx);dot.setAttribute('cy',cy-R);dot.querySelector('animateMotion').setAttribute('path',`M0,0 a${R},${R} 0 1,1 0.01,0`);
+ })();
+function showCS(i){$$('#cyc .node').forEach((n,j)=>n.classList.toggle('on',i===j));const c=CS[i];$('#csbox').innerHTML=`<div class="c">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p><span class="val">Valoare proiectată: ${c[3]}</span>`;}
+$$('#cyc .node').forEach(n=>n.addEventListener('click',()=>showCS(+n.dataset.i)));showCS(0);
+
+/* ---------- slide 6 ---------- */
+const CL=['VI','VII','VIII','IX','X','XI','XII'];
+const U={u:'unitate',k:'conținut',x:'context'};
+const DOM=[['Mecanică și gravitație',{0:['u','VI: „Fenomene mecanice”'],1:['u','VII: „Interacțiuni”; „Presiuni. Statica fluidelor”; „Lucrul, puterea, energia mecanică și mecanisme simple”'],2:['u','VIII: „Câmpul gravitațional. Câmpul electrostatic”'],4:['u','X: „Cinematica”; „Dinamica”; „Lucrul, energia și impulsul mecanic”; „Elemente de statică”']}],
+['Oscilații și unde',{1:['u','VII: „Oscilații și unde mecanice”'],3:['k','IX: undele electromagnetice – conținut al unității „Câmpul electromagnetic”'],4:['u','X: „Oscilații și unde mecanice”'],6:['u','XII: „Oscilații și unde electromagnetice” (real); „Curentul alternativ. Unde electromagnetice” (U/G/A/S)']}],
+['Fenomene termice',{2:['u','VIII: „Fenomene termice”'],5:['u','XI: „Teoria cinetico-moleculară a gazului ideal”; „Bazele termodinamicii”; „Lichide și solide. Transformări de fază” (real)']}],
+['Electricitate și magnetism',{2:['u','VIII: „Câmpul gravitațional. Câmpul electrostatic”; „Electrocinetică”'],3:['u','IX: „Câmpul electromagnetic”'],5:['u','XI: „Electrostatica”; „Electrocinetica. Curentul electric în diferite medii”'],6:['u','XII: „Electromagnetism”; „Curentul alternativ”']}],
+['Optică',{3:['u','IX: „Fenomene optice”'],6:['k','XII: interferența și difracția – conținuturi ale unității „Oscilații și unde electromagnetice” (real), respectiv „Curentul alternativ. Unde electromagnetice” (U/G/A/S)']}],
+['Atom, nucleu, fizică modernă',{3:['u','IX: „Elemente de fizică a atomului și nucleului”'],6:['u','XII: „Fizică modernă”; „Fizică a atomului și nucleului” (real)']}],
+['Astronomie',{0:['x','VI: elemente de astronomie integrate (de exemplu, fazele Lunii)'],1:['x','VII: elemente de astronomie integrate în lecțiile existente'],2:['x','VIII: context integrat (30–45 min pe an)'],3:['x','IX: context integrat (40–50 min pe an)'],4:['x','X: context integrat (U/G/A/S: 1,5–2,2 ore pe an)'],5:['x','XI: context integrat (real: 1,5–2 ore; U/G/A/S: 45–60 min pe an)'],6:['u','XII: unitatea „Elemente de astronomie” și finalități distincte']}]];
+(function(){let h='<div></div><div class="cyc" style="grid-column:span 4;background:var(--blue)">Ciclul I · gimnaziu</div><div class="cyc" style="grid-column:span 3;background:var(--ink)">Ciclul II · liceu</div><div></div>'+CL.map((c,i)=>`<div class="cl" data-c="${i}">${c}</div>`).join('');
+ DOM.forEach((d,r)=>{h+=`<div class="dm" data-r="${r}">${d[0]}</div>`;for(let c=0;c<7;c++){const v=d[1][c];h+=v?`<div class="c ${v[0]}" data-r="${r}" data-c="${c}">${U[v[0]]}</div>`:`<div class="c e"></div>`;}});
+ $('#grid6').innerHTML=h;})();
+const g6=$('#grid6');
+function clear6(){g6.classList.remove('f');$$('#grid6 .hl').forEach(e=>e.classList.remove('hl'));}
+$$('#grid6 .dm').forEach(e=>e.onclick=()=>{const r=e.dataset.r;const was=e.classList.contains('hl');clear6();if(was){$('#info6').innerHTML='Fiecare domeniu revine la un nivel superior: <b>descriptiv în gimnaziu</b>, <b>cantitativ și de modelare în liceu</b>.';return;}g6.classList.add('f');e.classList.add('hl');$$(`#grid6 .c[data-r="${r}"]`).forEach(c=>c.classList.add('hl'));const d=DOM[r];$('#info6').innerHTML=`<b>${d[0]}:</b> `+Object.entries(d[1]).map(([c,v])=>v[1]).join(' · ');});
+$$('#grid6 .cl').forEach(e=>e.onclick=()=>{const c=e.dataset.c;const was=e.classList.contains('hl');clear6();if(was)return;g6.classList.add('f');e.classList.add('hl');const L=[];$$(`#grid6 .c[data-c="${c}"]`).forEach(x=>{x.classList.add('hl');L.push(DOM[x.dataset.r][0]);});$('#info6').innerHTML=`<b>Clasa a ${CL[c]}-a:</b> ${L.join(', ')}.`;});
+$$('#grid6 .c:not(.e)').forEach(e=>e.onclick=()=>{clear6();g6.classList.add('f');e.classList.add('hl');const d=DOM[e.dataset.r];$('#info6').innerHTML=`<b>${d[0]} · ${U[d[1][e.dataset.c][0]]}</b> – ${d[1][e.dataset.c][1]}`;});
+
+/* ---------- slide 7 ---------- */
+const IC={tool:'<path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L4 12l8-8z"/><path d="M9 3v4M3 9h4"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.3c2.6.1 4.4 1.8 5 4.7"/>',
+home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>'};
+const TL=[['tool','Laborator','42 de lucrări de laborator; la profilul real, 10 ore pe an de investigații experimentale.','Investigațiile (profil real): 3 ore pentru identificarea și selectarea problemelor, 6 ore de laborator – câte două pentru fiecare dintre cele trei probleme selectate; activitățile au caracter formativ.'],
+['users','Proiecte','1–2 proiecte interdisciplinare pe an, din 4 teme propuse pentru fiecare clasă.','40 de teme în total; clasa a VI-a – un proiect pe an, celelalte clase – două. Orele de proiect nu se folosesc pentru conținuturi noi.'],
+['home','Contexte locale','Seismele din Vrancea, casa eficientă energetic, grindina și bruma, calendarul popular.','Teme de proiect din clasele X real, VIII, XI real și XII U/G/A/S – fizica explicată prin realitatea Republicii Moldova.'],
+['bolt','Energie și tehnologie','Surse regenerabile, eficiență și securitate energetică, GPS, semiconductori.','Fizica modernă și tehnologiile cunoscute de elevi devin contexte de învățare, nu capitole separate.'],
+['chip','Digital și IA','Simulări, senzori, analiza datelor și utilizarea critică a inteligenței artificiale.','Simulările și laboratoarele virtuale completează experimentul real; inteligența artificială se folosește critic și etic.'],
+['globe','5 noi educații','Dezvoltare durabilă, digitală și IA, cetățenie globală, sănătate, antreprenoriat.','Integrate ca contexte de aplicare, nu ca obiective suplimentare.']];
+$('#tiles').innerHTML=TL.map((t,i)=>`<div class="tile card rv d${i+1}"><span class="plus">+</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[t[0]]}</svg></div><h3>${t[1]}</h3><p>${t[2]}</p><div class="more">${t[3]}</div></div>`).join('');
+$$('#tiles .tile').forEach(t=>t.onclick=()=>t.classList.toggle('open'));
+
+/* ---------- slide 8 ---------- */
+const HR=[['VI',[['g',34,'34 ore · 1/săpt.']]],['VII',[['g',68,'68 ore · 2/săpt.']]],['VIII',[['g',68,'68 ore · 2/săpt.']]],['IX',[['g',66,'66 ore · 2/săpt.']]],
+['X',[['r',102,'real: 102 ore · 3/săpt.'],['u',68,'U/G/A/S: 68 ore · 2/săpt.']]],['XI',[['r',102,'real: 102 ore · 3/săpt.'],['u',68,'U/G/A/S: 68 ore · 2/săpt.']]],['XII',[['r',132,'real: 132 ore · 4/săpt.'],['u',66,'U/G/A/S: 66 ore · 2/săpt.']]]];
+function drawHB(mode){let h='';HR.forEach((r,i)=>{const lic=i>=4;if(mode==='g'&&lic||mode==='l'&&!lic)return;if(i===0&&mode!=='l')h+='<div class="grp">Gimnaziu</div>';if(i===4&&mode!=='g')h+='<div class="grp">Liceu</div>';
+ h+=`<div class="cls">${r[0]}</div><div class="bars">`+r[1].map(b=>`<div class="bar ${b[0]}" data-w="${b[1]/132*68}"><span>${b[2]}</span></div>`).join('')+'</div>';});
+ $('#hb').innerHTML=h;requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#hb .bar').forEach(b=>b.style.width=b.dataset.w+'%')));}
+$$('#s8 .chip').forEach(c=>c.onclick=()=>{$$('#s8 .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');drawHB(c.dataset.h);});
+
+/* ---------- slide 9 ---------- */
+const CN=[['VI',7,4,6,1],['VII',5,6,6,3],['VIII',6,8,13,3],['IX',9,4,4,2],['X real',7,1,8,1],['X U/G/A/S',8,2,3,0],['XI real',1,7,7,0],['XI U/G/A/S',8,1,4,0],['XII real',3,1,8,0],['XII U/G/A/S',11,3,7,0]];
+const CAT=[['acc','acceptate'],['par','parțial'],['rej','respinse'],['oth','alte']];
+const on9={acc:1,par:1,rej:1,oth:1};let sort9=false;
+$('#leg9').innerHTML=CAT.map(c=>`<button class="chip on" data-k="${c[0]}"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px" class="seg-${c[0]}"></span>${c[1]}</button>`).join('')+'<span class="sp"></span><button class="chip" id="sort9">Ordonează după total</button>';
+const segc={acc:'#2F6FB5',par:'#A9C6E8',rej:'#C3CAD3',oth:'#E3E7EC'};$$('#leg9 [class^=seg-]').forEach(s=>s.style.background=segc[s.className.slice(4)]);
+function drawSB(){const rows=CN.slice();if(sort9)rows.sort((a,b)=>(b[1]+b[2]+b[3]+b[4])-(a[1]+a[2]+a[3]+a[4]));
+ $('#sb').innerHTML=rows.map(r=>{const tot=r[1]+r[2]+r[3]+r[4];let sh=0;const segs=CAT.map((c,j)=>{const v=r[j+1];const vis=on9[c[0]];if(vis)sh+=v;return `<div class="seg ${c[0]}" data-tip="<b>${r[0]}</b><br>${c[1]}: ${v} din ${tot}" data-w="${vis?v/30*100:0}" style="width:0">${v&&vis?v:''}</div>`;}).join('');
+ return `<div class="lab">${r[0]}</div><div class="tr" style="width:100%"><div style="display:flex;width:88%;height:100%">${segs}</div><span class="tt">${sh}</span></div>`;}).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#sb .seg').forEach(s=>s.style.width=s.dataset.w+'%')));bindTips('#sb .seg');}
+$$('#leg9 .chip[data-k]').forEach(c=>c.onclick=()=>{const k=c.dataset.k;on9[k]=!on9[k];c.classList.toggle('on',!!on9[k]);drawSB();});
+$('#sort9').onclick=()=>{sort9=!sort9;$('#sort9').classList.toggle('on',sort9);drawSB();};
+function donut(){const C=2*Math.PI*68;$('#dA').setAttribute('stroke-dasharray','0 '+C);$('#dP').setAttribute('stroke-dasharray','0 '+C);
+ setTimeout(()=>{const a=65/178*C,p=37/178*C;$('#dA').setAttribute('stroke-dasharray',a+' '+C);$('#dP').setAttribute('stroke-dasharray','0 '+a+' '+p+' '+C);},150);}
+const tip=$('#tip');
+function bindTips(sel){$$(sel).forEach(s=>{s.onmousemove=e=>{tip.innerHTML=s.dataset.tip;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';tip.classList.add('on');};s.onmouseleave=()=>tip.classList.remove('on');});}
+
+/* ---------- slide 10 ---------- */
+const AS=[['VIII',[0.5,0.75],[2.25,3],'30–45 min','2,25–3 ore'],['IX',[0.67,0.83],[1.75,2.25],'40–50 min','1,75–2,25 ore'],['X U/G/A/S',[1.5,2.2],[4.3,5.25],'1,5–2,2 ore','4,3–5,25 ore'],['XI real',[1.5,2],[2.75,3.4],'1,5–2 ore','2,75–3,4 ore'],['XI U/G/A/S',[0.75,1],[2.1,2.6],'45–60 min','2,1–2,6 ore']];
+let amode='both';
+function drawDB(){const x0=140,W=420,sx=v=>x0+v/5.5*W;let h='';
+ for(let t=0;t<=5;t++)h+=`<line x1="${sx(t)}" y1="20" x2="${sx(t)}" y2="310" stroke="#CBD3DD" stroke-dasharray="3 4"/><text x="${sx(t)}" y="336" text-anchor="middle" font-size="16" fill="#6B7686">${t}</text>`;
+ h+=`<text x="${sx(5.5)}" y="356" text-anchor="end" font-size="14" fill="#6B7686">ore echivalente pe an</text>`;
+ AS.forEach((r,i)=>{const y=50+i*58;h+=`<g class="r"><rect class="rowbg" x="0" y="${y-26}" width="900" height="52" rx="8"/><text x="${x0-18}" y="${y+6}" text-anchor="end" font-size="19" fill="#13233F" font-weight="600">${r[0]}</text>`;
+  if(amode!=='a')h+=`<line x1="${sx(r[2][0])}" y1="${y}" x2="${sx(r[2][1])}" y2="${y}" stroke="#C3CAD3" stroke-width="16" stroke-linecap="round" data-tip="<b>${r[0]}</b><br>propus: ${r[4]}"/>`;
+  if(amode==='both')h+=`<line x1="${sx(r[2][0])-12}" y1="${y}" x2="${sx(r[1][1])+16}" y2="${y}" stroke="#E9A23B" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ah)"/>`;
+  if(amode!=='p')h+=`<line x1="${sx(r[1][0])}" y1="${y}" x2="${sx(r[1][1])}" y2="${y}" stroke="#2F6FB5" stroke-width="16" stroke-linecap="round" data-tip="<b>${r[0]}</b><br>adoptat: ${r[3]}"/>`;
+  h+=`<text x="${sx(5.5)+20}" y="${y+6}" font-size="17" fill="#13233F"><tspan font-weight="700">${r[3]}</tspan><tspan fill="#6B7686"> (propus ${r[4]})</tspan></text></g>`;});
+ $('#db').innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E9A23B"/></marker></defs>`+h;
+ $$('#db [data-tip]').forEach(s=>{s.style.cursor='pointer'});bindTips('#db [data-tip]');}
+$$('#s10 .chip').forEach(c=>c.onclick=()=>{$$('#s10 .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');amode=c.dataset.a;drawDB();});
+
+/* ---------- slide 11 ---------- */
+const AV=[['UPS','UPS „Ion Creangă”','RÎ pe niveluri de complexitate','Acceptat: RÎ organizate progresiv',1],
+['UPS','UPS „Ion Creangă”','Corespondență CS – UC – RÎ – produs evaluabil','Acceptat: verificată la revizuire',1],
+['UPS','UPS „Ion Creangă”','Reechilibrarea astronomiei','Acceptat: finalități distincte la clasa a XII-a',1],
+['UPS','UPS „Ion Creangă”','Mai puțin aparat matematic în gimnaziu','Acceptat: la VI, doar eroarea instrumentală',1],
+['COL','Col. „I. Hașdeu”','Scenarii de investigații, criterii de evaluare','Acceptat: exemple în partea variabilă',1],
+['USM','USM','Contribuția la noile educații','Acceptat: integrate în curriculum',1],
+['USM UPS COL','USM, UPS, Colegiul','Condiționarea cerințelor de dotare','Neacceptat: nu se condiționează de dotare',0]];
+$('#av').innerHTML=AV.map(a=>`<tr data-g="${a[0]}" data-ok="${a[4]}"><td>${a[1]}</td><td>${a[2]}</td><td><span class="st ${a[4]?'ok':'no'}"><i></i>${a[3]}</span></td></tr>`).join('');
+$$('#f11 .chip').forEach(c=>c.onclick=()=>{$$('#f11 .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');const f=c.dataset.f;
+ $$('#av tr').forEach(r=>{let show=f==='all'||(f==='no'?r.dataset.ok==='0':r.dataset.g.split(' ').includes(f));r.classList.toggle('hide',!show);});});
+
+/* ---------- slide 12 ---------- */
+const CK=['Conform Codului educației, CRCN 2025 și Metodologiei de dezvoltare curriculară','Număr de ore conform Planului-cadru (ordinul MEC nr. 266/2025)','Consultat public: 178 de poziții, cu decizii argumentate','Avizat de 3 instituții; propunerile acceptate sunt integrate','Partea variabilă va oferi scenarii de investigații, criterii de evaluare și exemple','Ore pe unități: obligatorii pentru autorii de manuale, orientative pentru cadrele didactice'];
+$('#chk').innerHTML=CK.map((c,i)=>`<li class="rv d${i+1}"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12"/><path d="M8.5 14.5l3.8 3.8 7.2-8"/></svg><span>${c}</span></li>`).join('');
+
+/* ---------- slide 13 ---------- */
+const QA=[['De ce astronomia nu are ore proprii?','Se integrează în lecțiile existente (30 min – 2,2 ore pe an), fără UC și evaluare separată; în clasa a XII-a are unitate de învățare și finalități distincte.','Tabelul de sinteză, cap. II'],
+['Ce fac școlile fără laborator dotat?','Instituțiile trebuie să corespundă standardelor minime de dotare; simulările digitale completează experimentul real, nu îl înlocuiesc.','Tabelul de sinteză, Concluzii; Concepția disciplinei'],
+['De ce au fost respinse 66 de propuneri?','Pentru decongestionarea curriculumului, adecvarea la vârstă și la pregătirea matematică sau pentru că erau deja valorificate în RÎ.','Tabelul de sinteză, cap. I'],
+['Cum se asigură corelarea cu matematica?','Prin conexiuni explicite în contextele de învățare; sincronizarea temei „Planul de coordonate” (clasa a VI-a) se negociază cu autorii curriculumului la Matematică.','Tabelul de sinteză, cap. I (clasa a VI-a)']];
+$('#qa').innerHTML=QA.map((q,i)=>`<div class="q card rv d${i+1}"><button><span>${q[0]}</span><span class="pm">+</span></button><div class="a">${q[1]}<small>Sursa: ${q[2]}</small></div></div>`).join('');
+$$('#qa .q button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+$('#allQA').onclick=()=>{const all=$$('#qa .q');const open=!all.every(q=>q.classList.contains('open'));all.forEach(q=>q.classList.toggle('open',open));$('#allQA').textContent=open?'Ascunde răspunsurile':'Arată toate răspunsurile';};
+
+/* ---------- navigation ---------- */
+const enter={2:()=>countUp($('#s3')),3:()=>{placeLinks();lightChain(-1);$('#chainDetail').innerHTML='<b>Clasa a VI-a, unitatea de învățare nr. 1 „Mărimi fizice. Măsurări”.</b> Apăsați „Parcurge lanțul” sau un pas al lanțului pentru textul integral din curriculum.';},
+ 7:()=>drawHB($('#s8 .chip.on').dataset.h),8:()=>{drawSB();donut();},9:()=>drawDB()};
+let t0=Date.now(),slideStart=Date.now();
+function go(i){i=Math.max(0,Math.min(N-1,i));slides.forEach((s,j)=>{s.classList.toggle('active',j===i);s.classList.toggle('prev',j<i);});
+ cur=i;$('#cnt').textContent=(i+1)+' / '+N;$('#ttl').textContent=slides[i].dataset.title;$('#prog').style.width=((i+1)/N*100)+'%';
+ history.replaceState(null,'','#'+(i+1));(enter[i]||(()=>{}))();slideStart=Date.now();renderNotes();$('#tblDrawer').classList.remove('open');
+ $$('#ovg .it').forEach((e,j)=>e.classList.toggle('cur',j===i));tip.classList.remove('on');}
+$('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key;
+ if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1);}
+ else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1);}
+ else if(k==='Home')go(0);else if(k==='End')go(N-1);
+ else if(k==='o'||k==='O')toggleOv();else if(k==='n'||k==='N')toggleNotes();else if(k==='f'||k==='F')fs();
+ else if(k==='Escape'){$('#ov').classList.remove('open');toggleNotes(false);$('#help').classList.remove('open');}
+ else if(k==='?')$('#help').classList.toggle('open');});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null;});
+/* overview */
+$('#ovg').innerHTML=slides.map((s,i)=>`<button class="it" data-i="${i}"><small>${i+1}${i===N-1?' · REZERVĂ':''}</small><div>${s.dataset.title}</div></button>`).join('');
+$$('#ovg .it').forEach(b=>b.onclick=()=>{go(+b.dataset.i);toggleOv(false);});
+function toggleOv(v){$('#ov').classList.toggle('open',v);}
+$('#bOv').onclick=()=>toggleOv();
+/* notes & timer */
+const totalSec=slides.reduce((a,s)=>a+(+s.dataset.sec||0),0);
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function renderNotes(){const s=slides[cur];$('#ntxt').textContent=s.dataset.notes;const sec=+s.dataset.sec;$('#tg').textContent=sec?('țintă: '+sec+' s pentru acest diapozitiv'):'diapozitiv de rezervă';
+ const planned=slides.slice(0,cur).reduce((a,x)=>a+(+x.dataset.sec||0),0);$('#ntot').textContent='Durată planificată totală: '+fmt(totalSec)+' · plan până aici: '+fmt(planned);}
+function toggleNotes(v){const o=$('#notes').classList.toggle('open',v);$('#bNotes').classList.toggle('on',o);$('#viewport').style.right=o?'400px':'0';fit();setTimeout(fit,400);}
+$('#bNotes').onclick=()=>toggleNotes();
+$('#rst').onclick=()=>{t0=Date.now();slideStart=Date.now();};
+setInterval(()=>{const el=(Date.now()-t0)/1000;$('#el').textContent=fmt(el);const sec=+slides[cur].dataset.sec;$('#tm').classList.toggle('over',sec&&(Date.now()-slideStart)/1000>sec);},500);
+function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}
+$('#bFs').onclick=fs;$('#bHelp').onclick=()=>$('#help').classList.toggle('open');
+const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h-1);
+addEventListener('hashchange',()=>{const k=parseInt(location.hash.slice(1));if(!isNaN(k)&&k-1!==cur)go(k-1);});
+})();
+</script>
+</body>
+</html>
